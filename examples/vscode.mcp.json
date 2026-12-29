@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "simfabric": { "type": "http", "url": "https://simfabric.tech/mcp" }
+  }
+}

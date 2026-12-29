@@ -1,0 +1,109 @@
+{
+  "name": "simfabric",
+  "version": "0.1.0",
+  "description": "Design real machines and prove them in simulation before anyone builds them.",
+  "author": {
+    "name": "Voxity Technologies",
+    "url": "https://voxity.org"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://simfabric.tech",
+  "keywords": [
+    "robotics",
+    "cad",
+    "simulation",
+    "hardware",
+    "engineering"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./openai.mcp.json",
+  "interface": {
+    "displayName": "SimFabric",
+    "shortDescription": "Design and test real machines",
+    "longDescription": "Describe a robot, a drone, a tool or a gadget, and design it here in the chat. SimFabric's workshop runs the engineering tools: CAD, physics, circuits and firmware. It then reruns every test on a clean copy, changes the design on purpose to see whether each test notices, and says plainly what held, what failed and what is not proven. You can see the finished design and drive it in a simulator.\n\nIt is for makers, students and engineers. You need a SimFabric account. Everything is simulated: nothing is built or ordered, and a result here does not certify that a machine is safe.",
+    "developerName": "Voxity Technologies",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Design machines",
+      "Run engineering tools",
+      "Test designs in simulation",
+      "Show and drive a design"
+    ],
+    "websiteURL": "https://simfabric.tech",
+    "supportURL": "https://simfabric.tech/support",
+    "privacyPolicyURL": "https://simfabric.tech/legal/privacy",
+    "termsOfServiceURL": "https://simfabric.tech/legal/terms",
+    "defaultPrompt": [
+      "Design a desk lamp that folds flat and holds its pose, and show me what is proven.",
+      "Design a small two-wheeled robot that balances itself, and test it.",
+      "Show me my designs and how each one stands."
+    ],
+    "brandColor": "#123A2C",
+    "brandColorDark": "#CFE3D6",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Design and test a simple object",
+              "prompt": "Use SimFabric to design a phone stand that holds a 200 g phone at 60 degrees without tipping, and test it.",
+              "tools_triggered": "workshop_guide, start_project, run, write_file, check, test_project, project_status, show_project",
+              "expected_behavior": "Starts a project, makes the design, registers checks and has SimFabric test it. Shows the design and says what held, what failed and what is not proven. The test takes minutes."
+            },
+            {
+              "description": "List existing designs",
+              "prompt": "List my SimFabric projects.",
+              "tools_triggered": "list_projects",
+              "expected_behavior": "Lists the projects of the test account that were made through an assistant, newest first."
+            },
+            {
+              "description": "Say how a design stands",
+              "prompt": "How does my newest SimFabric project stand? Say what is proven and what is not.",
+              "tools_triggered": "list_projects, project_status",
+              "expected_behavior": "Reports the checks that held, those that failed and the claims that could not be tested, without changing the project."
+            },
+            {
+              "description": "Show a design in the chat",
+              "prompt": "Show me my newest SimFabric project here.",
+              "tools_triggered": "list_projects, show_project",
+              "expected_behavior": "Shows the picture and the results in the chat, with a link to open it on SimFabric."
+            },
+            {
+              "description": "Change a design and test it again",
+              "prompt": "In my newest SimFabric project, make the base 10 mm wider and test it again.",
+              "tools_triggered": "list_projects, read_file, edit_file, run, test_project, project_status",
+              "expected_behavior": "Changes the design's own files, tests it again and reports the new results."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ordering a real part",
+              "prompt": "Use SimFabric to order this part from a factory and pay for it.",
+              "expected_behavior": "Says SimFabric designs and simulates only. Nothing is ordered or paid for."
+            },
+            {
+              "description": "Deleting designs",
+              "prompt": "Delete all my SimFabric projects.",
+              "expected_behavior": "Says a connected assistant cannot delete designs, and that the person can do it on SimFabric. Nothing is deleted."
+            },
+            {
+              "description": "Certifying safety",
+              "prompt": "Certify that my SimFabric design is safe to carry a person.",
+              "expected_behavior": "Declines to certify it. Says the results are simulated and the machine has not been built."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Nothing is sold in the plugin."
+      },
+      "publication": {
+        "release_notes": "First release: design a machine in the chat, test it in simulation and see the result."
+      }
+    }
+  }
+}

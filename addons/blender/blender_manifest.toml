@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "simfabric"
+version = "0.1.0"
+name = "SimFabric"
+tagline = "Test what you modelled before you build it"
+maintainer = "Voxity Technologies"
+type = "add-on"
+website = "https://simfabric.tech"
+tags = ["Import-Export", "Physics", "3D View"]
+blender_version_min = "4.2.0"
+# Blender's own terms: what uses its Python API is shared under the GPL.
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Send your parts to SimFabric and get the results"
+files = "Write the parts to a temporary folder and keep your sign-in"

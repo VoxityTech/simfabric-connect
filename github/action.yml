@@ -1,0 +1,25 @@
+name: Test a design with SimFabric
+description: Send a repository's design to its SimFabric project, rerun and attack every check, and fail the build when one does not hold.
+author: Voxity Technologies
+branding: { icon: check-circle, color: green }
+inputs:
+  key: { description: "An API key from SimFabric's Settings. Keep it in a secret.", required: true }
+  project: { description: "The project's id: the last part of its address.", required: true }
+  paths: { description: "What to send, separated by spaces. Everything git keeps, when empty.", default: "" }
+  strict: { description: "true: a check that is only weakly shown fails the build too.", default: "false" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SIMFABRIC_KEY: ${{ inputs.key }}
+        SIMFABRIC_PROJECT: ${{ inputs.project }}
+        PATHS: ${{ inputs.paths }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        [ -n "$SIMFABRIC_KEY" ] || { echo "::error::No key was given, so nothing was tested. A pull request from a fork is not given your secrets."; exit 2; }
+        read -ra paths <<< "$PATHS"
+        cli="$GITHUB_ACTION_PATH/simfabric.py"; [ -f "$cli" ] || cli="$GITHUB_ACTION_PATH/../cli/simfabric.py"
+        python3 "$cli" push -- "${paths[@]}"
+        strict=(); [ "$STRICT" != true ] || strict=(--strict)
+        python3 "$cli" test --summary "$GITHUB_STEP_SUMMARY" "${strict[@]}"

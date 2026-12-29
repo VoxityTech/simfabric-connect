@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "simfabric": {
+      "type": "http",
+      "url": "https://simfabric.tech/mcp",
+      "headers": { "Authorization": "Bearer $COPILOT_MCP_SIMFABRIC_KEY" },
+      "tools": ["*"]
+    }
+  }
+}

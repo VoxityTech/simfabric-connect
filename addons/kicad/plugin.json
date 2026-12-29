@@ -1,0 +1,19 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "tech.simfabric.kicad",
+  "name": "SimFabric",
+  "description": "Test a board in SimFabric before you order it",
+  "runtime": {"type": "python", "min_version": "3.9"},
+  "actions": [
+    {
+      "identifier": "test",
+      "name": "Test in SimFabric",
+      "description": "Send this board to SimFabric, run its checks there and see what they found",
+      "show-button": true,
+      "scopes": ["pcb"],
+      "entrypoint": "ipc.py",
+      "icons-light": ["icon.png"],
+      "icons-dark": ["icon.png"]
+    }
+  ]
+}

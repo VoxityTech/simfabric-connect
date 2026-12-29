@@ -1,0 +1,12 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "addin",
+	"id": "6f0f3a3e-3f0e-4f43-9a54-0c5a2f1d7b18",
+	"author": "Voxity Technologies",
+	"description": {
+		"": "Test what you modelled in SimFabric before you build it"
+	},
+	"version": "0.1.0",
+	"runOnStartup": true,
+	"supportedOS": "windows|mac"
+}

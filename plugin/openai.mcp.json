@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "simfabric": {
+      "type": "http",
+      "url": "https://simfabric.tech/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://simfabric.tech/oauth/authorize",
+            "tokenUrl": "https://simfabric.tech/oauth/token",
+            "registrationUrl": "https://simfabric.tech/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "read",
+              "generate"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

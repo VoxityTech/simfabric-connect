@@ -1,0 +1,19 @@
+{
+  "name": "simfabric",
+  "version": "0.1.0",
+  "description": "Design real machines and prove them in simulation before anyone builds them.",
+  "author": {
+    "name": "Voxity Technologies",
+    "url": "https://voxity.org"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://simfabric.tech",
+  "keywords": [
+    "robotics",
+    "cad",
+    "simulation",
+    "hardware",
+    "engineering"
+  ],
+  "privacyPolicyUrl": "https://simfabric.tech/legal/privacy"
+}

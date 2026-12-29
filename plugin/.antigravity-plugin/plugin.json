@@ -1,0 +1,12 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "simfabric",
+  "displayName": "SimFabric",
+  "version": "0.1.0",
+  "description": "Design real machines and prove them in simulation before anyone builds them.",
+  "logo": ".claude-plugin/icon.png",
+  "suggestedPrompts": [
+    "Use SimFabric to design a desk lamp that folds flat and holds its pose, and show me what is proven",
+    "Test the CAD files in this folder with SimFabric and tell me what fails"
+  ]
+}

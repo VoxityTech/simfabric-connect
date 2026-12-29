@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: simfabric-orca
+Version: 0.1.0
+Summary: Have SimFabric test the parts on your plate before you print them. Needs a SimFabric account.
+Author: Voxity Technologies
+Home-page: https://simfabric.tech
+Requires-Dist: numpy
+Import-Name: simfabric_orca

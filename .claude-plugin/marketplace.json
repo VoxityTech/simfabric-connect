@@ -1,0 +1,8 @@
+{
+  "name": "simfabric",
+  "owner": { "name": "Voxity Technologies", "url": "https://voxity.org" },
+  "description": "SimFabric for Claude Code",
+  "plugins": [
+    { "name": "simfabric", "source": "./plugin", "description": "Design real machines and prove them in simulation before anyone builds them." }
+  ]
+}

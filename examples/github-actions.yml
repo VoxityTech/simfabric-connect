@@ -1,0 +1,21 @@
+# Test a design on every push. Copy to .github/workflows/simfabric.yml, and in the repository's settings add the secret
+# SIMFABRIC_KEY (an API key from SimFabric's Settings) and the variable SIMFABRIC_PROJECT (the project's id).
+# The result is on the run's own page. One run at a time: a project is tested by one at once.
+name: SimFabric
+on:
+  push:
+    branches: [main]
+concurrency:
+  group: simfabric
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Nithish-Sri-Ram/simfabric-action@v1
+        with:
+          key: ${{ secrets.SIMFABRIC_KEY }}
+          project: ${{ vars.SIMFABRIC_PROJECT }}

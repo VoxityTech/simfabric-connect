@@ -1,0 +1,19 @@
+[project]
+name = "simfabric"
+version = "0.1.0"
+description = "SimFabric's workshop from a terminal, a script or a build server"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Homepage = "https://simfabric.tech"
+
+[project.scripts]
+simfabric = "simfabric:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["simfabric", "simfabric_notebook"]
