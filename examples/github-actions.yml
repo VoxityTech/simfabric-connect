@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - uses: Nithish-Sri-Ram/simfabric-action@v1
+      - uses: VoxityTech/simfabric-action@v1
         with:
           key: ${{ secrets.SIMFABRIC_KEY }}
           project: ${{ vars.SIMFABRIC_PROJECT }}

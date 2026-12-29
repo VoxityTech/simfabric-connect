@@ -15,7 +15,7 @@
 ## Claude Code
 
 ```
-/plugin marketplace add Nithish-Sri-Ram/simfabric-connect
+/plugin marketplace add VoxityTech/simfabric-connect
 /plugin install simfabric@simfabric
 ```
 
